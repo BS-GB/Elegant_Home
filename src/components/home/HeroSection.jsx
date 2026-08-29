@@ -1,8 +1,10 @@
 import {
-    ArrowLeft,
     ArrowDown,
+    ArrowLeft,
     Sparkles,
 } from "lucide-react";
+
+import Reveal from "../common/Reveal";
 
 function HeroSection() {
     return (
@@ -10,24 +12,26 @@ function HeroSection() {
             id="home"
             className="
         relative
-        min-h-screen
+        min-h-[100svh]
         overflow-hidden
         bg-[#f8f6f1]
       "
         >
-            {/* Background Decorations */}
+            {/* =================================
+          BACKGROUND
+      ================================== */}
 
             <div
                 className="
           pointer-events-none
           absolute
-          -right-32
-          top-20
-          h-72
-          w-72
+          -right-40
+          top-10
+          h-[420px]
+          w-[420px]
           rounded-full
           bg-[#d8c85a]/10
-          blur-3xl
+          blur-[100px]
         "
             />
 
@@ -35,47 +39,32 @@ function HeroSection() {
                 className="
           pointer-events-none
           absolute
-          -left-32
+          -left-40
           bottom-0
-          h-80
-          w-80
+          h-[420px]
+          w-[420px]
           rounded-full
-          bg-[#7d1745]/5
-          blur-3xl
+          bg-[#7d1745]/[0.045]
+          blur-[110px]
         "
             />
 
-            {/* Decorative Lines */}
+            {/* Fine Grid */}
 
             <div
                 className="
           pointer-events-none
           absolute
-          right-[8%]
-          top-1/2
-          hidden
-          h-px
-          w-32
-          bg-[#111111]/10
-          lg:block
+          inset-0
+          opacity-[0.035]
+          [background-image:linear-gradient(to_right,#111_1px,transparent_1px),linear-gradient(to_bottom,#111_1px,transparent_1px)]
+          [background-size:70px_70px]
         "
             />
 
-            <div
-                className="
-          pointer-events-none
-          absolute
-          left-[7%]
-          top-[30%]
-          hidden
-          h-24
-          w-px
-          bg-[#111111]/10
-          lg:block
-        "
-            />
-
-            {/* Main Container */}
+            {/* =================================
+          MAIN
+      ================================== */}
 
             <div
                 className="
@@ -83,16 +72,16 @@ function HeroSection() {
           z-10
           mx-auto
           flex
-          min-h-screen
+          min-h-[100svh]
           max-w-7xl
           items-center
           px-5
           pb-16
-          pt-32
+          pt-28
           sm:px-8
+          sm:pt-32
           lg:px-10
           lg:pb-20
-          lg:pt-32
         "
             >
                 <div
@@ -100,502 +89,598 @@ function HeroSection() {
             grid
             w-full
             items-center
-            gap-14
+            gap-12
             lg:grid-cols-[0.9fr_1.1fr]
             lg:gap-20
           "
                 >
 
-                    {/* =========================
-              TEXT CONTENT
-          ========================== */}
+                    {/* =================================
+              CONTENT
+          ================================== */}
 
                     <div
                         className="
               order-2
-              max-w-2xl
               lg:order-1
             "
                     >
+                        <Reveal direction="right">
+                            <div className="max-w-2xl">
 
-                        {/* Small Label */}
+                                {/* Label */}
 
-                        <div
-                            className="
-                mb-6
-                inline-flex
-                items-center
-                gap-2
-                rounded-full
-                border
-                border-[#111111]/10
-                bg-white/60
-                px-4
-                py-2
-                text-xs
-                font-medium
-                text-[#7d1745]
-                backdrop-blur-sm
-                sm:text-sm
-              "
-                        >
-                            <Sparkles size={15} />
-
-                            <span>
-                                أناقة تبدأ من التفاصيل
-                            </span>
-                        </div>
-
-                        {/* Heading */}
-
-                        <h1
-                            className="
-                text-4xl
-                font-bold
-                leading-[1.25]
-                tracking-tight
-                text-[#111111]
-                sm:text-5xl
-                md:text-6xl
-                lg:text-[4.4rem]
-              "
-                        >
-                            نصمم مساحاتك
-
-                            <span
-                                className="
-                  mt-2
-                  block
-                  text-[#7d1745]
-                "
-                            >
-                                لتصبح أكثر أناقة
-                            </span>
-                        </h1>
-
-                        {/* Description */}
-
-                        <p
-                            className="
-                mt-7
-                max-w-xl
-                text-base
-                leading-8
-                text-[#77736d]
-                sm:text-lg
-              "
-                        >
-                            متخصصون في ديكور المنازل والتصميم الداخلي
-                            بكفاءة عالية، نصنع مساحات تجمع بين الجمال
-                            والوظيفة وتعكس ذوقك الخاص.
-                        </p>
-
-                        {/* Buttons */}
-
-                        <div
-                            className="
-                mt-9
-                flex
-                flex-col
-                gap-3
-                sm:flex-row
-              "
-                        >
-
-                            {/* Primary */}
-
-                            <a
-                                href="#portfolio"
-                                className="
-                  group
-                  inline-flex
-                  items-center
-                  justify-center
-                  gap-3
-                  rounded-full
-                  bg-[#111111]
-                  px-7
-                  py-3.5
-                  text-sm
-                  font-medium
-                  text-white
-                  shadow-lg
-                  shadow-black/10
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:bg-[#7d1745]
-                  hover:shadow-xl
-                  hover:shadow-[#7d1745]/20
-                "
-                            >
-                                <span>
-                                    استكشف أعمالنا
-                                </span>
-
-                                <ArrowLeft
-                                    size={18}
+                                <div
                                     className="
-                    transition-transform
-                    duration-300
-                    group-hover:-translate-x-1
-                  "
-                                />
-                            </a>
-
-                            {/* Secondary */}
-
-                            <a
-                                href="#contact"
-                                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-[#111111]/15
-                  bg-white/60
-                  px-7
-                  py-3.5
-                  text-sm
-                  font-medium
-                  text-[#111111]
-                  backdrop-blur-sm
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:border-[#7d1745]
-                  hover:text-[#7d1745]
-                "
-                            >
-                                تواصل معنا
-                            </a>
-                        </div>
-
-                        {/* Small Statistics */}
-
-                        <div
-                            className="
-                mt-12
-                flex
-                flex-wrap
-                items-center
-                gap-x-8
-                gap-y-5
-              "
-                        >
-
-                            <div>
-                                <strong
-                                    className="
-                    block
-                    text-2xl
-                    font-bold
-                    text-[#111111]
-                  "
-                                >
-                                    01
-                                </strong>
-
-                                <span
-                                    className="
-                    mt-1
-                    block
+                    mb-6
+                    inline-flex
+                    items-center
+                    gap-2
+                    rounded-full
+                    border
+                    border-black/[0.08]
+                    bg-white/60
+                    px-4
+                    py-2
                     text-xs
-                    text-[#77736d]
-                  "
-                                >
-                                    تصميم داخلي
-                                </span>
-                            </div>
-
-                            <div
-                                className="
-                  h-10
-                  w-px
-                  bg-[#111111]/10
-                "
-                            />
-
-                            <div>
-                                <strong
-                                    className="
-                    block
-                    text-2xl
                     font-bold
+                    text-[#7d1745]
+                    shadow-sm
+                    backdrop-blur-sm
+                    sm:text-sm
+                  "
+                                >
+                                    <Sparkles size={14} />
+
+                                    <span>
+                                        أناقة تبدأ من التفاصيل
+                                    </span>
+                                </div>
+
+                                {/* Heading */}
+
+                                <h1
+                                    className="
+                    text-[2.6rem]
+                    font-extrabold
+                    leading-[1.35]
+                    tracking-[-0.045em]
                     text-[#111111]
+                    sm:text-5xl
+                    md:text-6xl
+                    lg:text-[4.3rem]
+                    xl:text-[4.7rem]
                   "
                                 >
-                                    02
-                                </strong>
+                                    نصمم مساحاتك
 
-                                <span
+                                    <span
+                                        className="
+                      block
+                      text-[#7d1745]
+                    "
+                                    >
+                                        لتصبح أكثر أناقة
+                                    </span>
+                                </h1>
+
+                                {/* Description */}
+
+                                <p
                                     className="
-                    mt-1
-                    block
-                    text-xs
-                    text-[#77736d]
+                    mt-6
+                    max-w-xl
+                    text-[15px]
+                    font-medium
+                    leading-[2]
+                    text-[#716d68]
+                    sm:text-base
+                    lg:text-lg
                   "
                                 >
-                                    ديكور متكامل
-                                </span>
+                                    متخصصون في ديكور المنازل والتصميم الداخلي
+                                    بكفاءة عالية، نصنع مساحات تجمع بين الجمال
+                                    والراحة والوظيفة وتعكس ذوقك الخاص.
+                                </p>
+
+                                {/* Buttons */}
+
+                                <div
+                                    className="
+                    mt-8
+                    flex
+                    flex-col
+                    gap-3
+                    sm:flex-row
+                  "
+                                >
+                                    <a
+                                        href="#portfolio"
+                                        className="
+                      group
+                      inline-flex
+                      min-h-14
+                      items-center
+                      justify-center
+                      gap-3
+                      rounded-full
+                      bg-[#111111]
+                      px-7
+                      text-sm
+                      font-bold
+                      text-white
+                      shadow-xl
+                      shadow-black/10
+                      transition-all
+                      duration-300
+                      hover:-translate-y-1
+                      hover:bg-[#7d1745]
+                      hover:shadow-2xl
+                      hover:shadow-[#7d1745]/20
+                      active:scale-[0.97]
+                    "
+                                    >
+                                        <span>
+                                            استكشف أعمالنا
+                                        </span>
+
+                                        <ArrowLeft
+                                            size={18}
+                                            className="
+                        transition-transform
+                        duration-300
+                        group-hover:-translate-x-1
+                      "
+                                        />
+                                    </a>
+
+                                    <a
+                                        href="#contact"
+                                        className="
+                      inline-flex
+                      min-h-14
+                      items-center
+                      justify-center
+                      rounded-full
+                      border
+                      border-black/10
+                      bg-white/60
+                      px-7
+                      text-sm
+                      font-bold
+                      text-[#111111]
+                      backdrop-blur-sm
+                      transition-all
+                      duration-300
+                      hover:-translate-y-1
+                      hover:border-[#7d1745]
+                      hover:text-[#7d1745]
+                      active:scale-[0.97]
+                    "
+                                    >
+                                        تواصل معنا
+                                    </a>
+                                </div>
+
+                                {/* Trust Points */}
+
+                                <div
+                                    className="
+                    mt-10
+                    flex
+                    flex-wrap
+                    items-center
+                    gap-x-7
+                    gap-y-4
+                  "
+                                >
+                                    <div>
+                                        <span
+                                            className="
+                        block
+                        text-xl
+                        font-extrabold
+                        text-[#111111]
+                      "
+                                        >
+                                            تصميم
+                                        </span>
+
+                                        <span
+                                            className="
+                        text-xs
+                        font-medium
+                        text-[#716d68]
+                      "
+                                        >
+                                            مدروس بعناية
+                                        </span>
+                                    </div>
+
+                                    <span
+                                        className="
+                      hidden
+                      h-9
+                      w-px
+                      bg-black/10
+                      sm:block
+                    "
+                                    />
+
+                                    <div>
+                                        <span
+                                            className="
+                        block
+                        text-xl
+                        font-extrabold
+                        text-[#111111]
+                      "
+                                        >
+                                            أناقة
+                                        </span>
+
+                                        <span
+                                            className="
+                        text-xs
+                        font-medium
+                        text-[#716d68]
+                      "
+                                        >
+                                            في كل تفصيل
+                                        </span>
+                                    </div>
+
+                                    <span
+                                        className="
+                      hidden
+                      h-9
+                      w-px
+                      bg-black/10
+                      sm:block
+                    "
+                                    />
+
+                                    <div>
+                                        <span
+                                            className="
+                        block
+                        text-xl
+                        font-extrabold
+                        text-[#111111]
+                      "
+                                        >
+                                            جودة
+                                        </span>
+
+                                        <span
+                                            className="
+                        text-xs
+                        font-medium
+                        text-[#716d68]
+                      "
+                                        >
+                                            تليق بمساحتك
+                                        </span>
+                                    </div>
+                                </div>
+
                             </div>
-
-                            <div
-                                className="
-                  h-10
-                  w-px
-                  bg-[#111111]/10
-                "
-                            />
-
-                            <div>
-                                <strong
-                                    className="
-                    block
-                    text-2xl
-                    font-bold
-                    text-[#111111]
-                  "
-                                >
-                                    03
-                                </strong>
-
-                                <span
-                                    className="
-                    mt-1
-                    block
-                    text-xs
-                    text-[#77736d]
-                  "
-                                >
-                                    حلول مخصصة
-                                </span>
-                            </div>
-
-                        </div>
+                        </Reveal>
                     </div>
 
-                    {/* =========================
-              VISUAL SIDE
-          ========================== */}
+                    {/* =================================
+              VISUAL
+          ================================== */}
 
                     <div
                         className="
               order-1
-              flex
-              justify-center
               lg:order-2
-              lg:justify-end
             "
                     >
-                        <div
-                            className="
-                relative
-                w-full
-                max-w-xl
-              "
+                        <Reveal
+                            direction="left"
+                            delay={120}
                         >
+                            <div className="relative mx-auto max-w-xl">
 
-                            {/* Main Image Placeholder */}
-
-                            <div
-                                className="
-                  relative
-                  aspect-[4/5]
-                  overflow-hidden
-                  rounded-[2rem]
-                  bg-[#e8e2d8]
-                  shadow-2xl
-                  shadow-black/10
-                "
-                            >
-
-                                {/* Temporary Visual */}
+                                {/* Main Frame */}
 
                                 <div
                                     className="
-                    absolute
-                    inset-0
-                    flex
-                    items-center
-                    justify-center
-                    bg-gradient-to-br
-                    from-[#eee8dd]
-                    via-[#ddd1c3]
-                    to-[#c7ad99]
+                    relative
+                    aspect-[4/5]
+                    overflow-hidden
+                    rounded-[2rem]
+                    bg-[#ded4c8]
+                    shadow-[0_30px_80px_rgba(0,0,0,0.12)]
+                    sm:rounded-[2.5rem]
                   "
                                 >
-                                    <div className="text-center">
+                                    {/* Temporary Interior */}
 
+                                    <div
+                                        className="
+                      absolute
+                      inset-0
+                      bg-gradient-to-br
+                      from-[#f1ece4]
+                      via-[#ded3c5]
+                      to-[#bda38c]
+                    "
+                                    />
+
+                                    {/* Wall */}
+
+                                    <div
+                                        className="
+                      absolute
+                      inset-x-0
+                      top-0
+                      h-[72%]
+                      bg-[#eee8dd]
+                    "
+                                    />
+
+                                    {/* Floor */}
+
+                                    <div
+                                        className="
+                      absolute
+                      inset-x-0
+                      bottom-0
+                      h-[28%]
+                      bg-[#bda18a]
+                    "
+                                    />
+
+                                    {/* Architectural Arch */}
+
+                                    <div
+                                        className="
+                      absolute
+                      bottom-[28%]
+                      right-[15%]
+                      h-[55%]
+                      w-[53%]
+                      rounded-t-[12rem]
+                      bg-[#d8c85a]/45
+                    "
+                                    />
+
+                                    <div
+                                        className="
+                      absolute
+                      bottom-[28%]
+                      right-[27%]
+                      h-[43%]
+                      w-[29%]
+                      rounded-t-[8rem]
+                      bg-white/75
+                      shadow-inner
+                    "
+                                    />
+
+                                    {/* Table */}
+
+                                    <div
+                                        className="
+                      absolute
+                      bottom-[25%]
+                      left-[12%]
+                      h-3
+                      w-[42%]
+                      rounded-full
+                      bg-[#111111]/80
+                    "
+                                    />
+
+                                    <div
+                                        className="
+                      absolute
+                      bottom-[15%]
+                      left-[23%]
+                      h-[11%]
+                      w-[3px]
+                      bg-[#111111]/60
+                    "
+                                    />
+
+                                    <div
+                                        className="
+                      absolute
+                      bottom-[15%]
+                      left-[49%]
+                      h-[11%]
+                      w-[3px]
+                      bg-[#111111]/60
+                    "
+                                    />
+
+                                    {/* Decorative Plant */}
+
+                                    <div
+                                        className="
+                      absolute
+                      bottom-[27%]
+                      left-[10%]
+                    "
+                                    >
                                         <div
                                             className="
                         mx-auto
-                        mb-5
-                        flex
-                        h-20
-                        w-20
-                        items-center
-                        justify-center
+                        h-24
+                        w-[3px]
+                        bg-[#111111]/50
+                      "
+                                        />
+
+                                        <div
+                                            className="
+                        absolute
+                        left-1/2
+                        top-1/2
+                        h-12
+                        w-12
+                        -translate-x-1/2
+                        -translate-y-1/2
                         rounded-full
-                        border
-                        border-[#111111]/10
-                        bg-white/40
-                        backdrop-blur-sm
+                        bg-[#7d1745]/30
+                        blur-[1px]
                       "
-                                        >
-                                            <Sparkles
-                                                size={28}
-                                                strokeWidth={1.3}
-                                                className="text-[#7d1745]"
-                                            />
-                                        </div>
-
-                                        <p
-                                            className="
-                        text-sm
-                        font-medium
-                        text-[#111111]/60
-                      "
-                                        >
-                                            مساحة إبداعية
-                                        </p>
-
-                                        <p
-                                            className="
-                        mt-1
-                        text-xs
-                        text-[#111111]/40
-                      "
-                                        >
-                                            صورة من أعمالنا قريبًا
-                                        </p>
-
+                                        />
                                     </div>
+
+                                    {/* Image Overlay */}
+
+                                    <div
+                                        className="
+                      absolute
+                      inset-0
+                      bg-gradient-to-t
+                      from-black/15
+                      via-transparent
+                      to-white/10
+                    "
+                                    />
+
+                                    {/* Inner Frame */}
+
+                                    <div
+                                        className="
+                      pointer-events-none
+                      absolute
+                      inset-5
+                      rounded-[1.6rem]
+                      border
+                      border-white/45
+                      sm:inset-6
+                    "
+                                    />
                                 </div>
 
-                                {/* Image Overlay */}
+                                {/* Floating Card */}
 
                                 <div
                                     className="
-                    pointer-events-none
                     absolute
-                    inset-0
-                    bg-gradient-to-t
-                    from-black/15
-                    via-transparent
-                    to-white/10
-                  "
-                                />
-
-                                {/* Corner Frame */}
-
-                                <div
-                                    className="
-                    pointer-events-none
-                    absolute
-                    inset-5
-                    rounded-[1.5rem]
+                    -bottom-5
+                    right-4
+                    rounded-2xl
                     border
-                    border-white/40
+                    border-white/70
+                    bg-white/90
+                    px-5
+                    py-4
+                    shadow-2xl
+                    shadow-black/10
+                    backdrop-blur-xl
+                    sm:right-8
+                  "
+                                >
+                                    <p
+                                        className="
+                      text-[11px]
+                      font-medium
+                      text-[#716d68]
+                    "
+                                    >
+                                        البيت الأنيق
+                                    </p>
+
+                                    <p
+                                        className="
+                      mt-1
+                      text-sm
+                      font-extrabold
+                      text-[#111111]
+                    "
+                                    >
+                                        حيث تبدأ أناقة المكان
+                                    </p>
+                                </div>
+
+                                {/* Gold Accent */}
+
+                                <div
+                                    className="
+                    absolute
+                    -left-3
+                    top-14
+                    h-10
+                    w-10
+                    rounded-full
+                    border
+                    border-[#d8c85a]
+                    bg-[#d8c85a]/20
+                    sm:-left-5
                   "
                                 />
 
-                            </div>
+                                {/* Vertical Label */}
 
-                            {/* Floating Brand Card */}
-
-                            <div
-                                className="
-                  absolute
-                  -bottom-6
-                  right-5
-                  rounded-2xl
-                  border
-                  border-white/60
-                  bg-white/90
-                  px-5
-                  py-4
-                  shadow-xl
-                  shadow-black/10
-                  backdrop-blur-xl
-                  sm:right-8
-                "
-                            >
-                                <p
+                                <div
                                     className="
-                    text-xs
-                    text-[#77736d]
-                  "
-                                >
-                                    البيت الأنيق
-                                </p>
-
-                                <p
-                                    className="
-                    mt-1
-                    text-sm
+                    absolute
+                    -left-3
+                    top-1/2
+                    hidden
+                    -translate-y-1/2
+                    -rotate-90
+                    text-[9px]
                     font-bold
-                    text-[#111111]
+                    tracking-[0.25em]
+                    text-black/25
+                    lg:block
                   "
                                 >
-                                    حيث تبدأ أناقة المكان
-                                </p>
+                                    ELEGANT HOME
+                                </div>
+
                             </div>
-
-                            {/* Gold Decorative Circle */}
-
-                            <div
-                                className="
-                  absolute
-                  -left-5
-                  top-16
-                  h-10
-                  w-10
-                  rounded-full
-                  border
-                  border-[#d8c85a]
-                  bg-[#d8c85a]/20
-                  sm:-left-7
-                "
-                            />
-
-                        </div>
+                        </Reveal>
                     </div>
 
                 </div>
             </div>
 
-            {/* Scroll Indicator */}
+            {/* =================================
+          SCROLL INDICATOR
+      ================================== */}
 
             <a
                 href="#about"
                 className="
           absolute
-          bottom-7
+          bottom-6
           left-1/2
           hidden
           -translate-x-1/2
           flex-col
           items-center
           gap-2
-          text-[#77736d]
+          text-[#716d68]
           transition-colors
           duration-300
           hover:text-[#7d1745]
           lg:flex
         "
             >
-                <span className="text-[10px] tracking-[0.2em]">
+                <span
+                    className="
+            text-[9px]
+            font-bold
+            tracking-[0.2em]
+          "
+                >
                     اكتشف المزيد
                 </span>
 
                 <ArrowDown
-                    size={17}
+                    size={16}
                     className="animate-bounce"
                 />
             </a>
-
         </section>
     );
 }

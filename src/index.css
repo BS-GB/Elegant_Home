@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -7,8 +8,12 @@
   --color-gold: #d8c85a;
   --color-beige: #c8ad98;
   --color-burgundy: #7d1745;
-  --color-text: #1a1a1a;
-  --color-muted: #77736d;
+
+  --color-text: #171717;
+  --color-muted: #716d68;
+  --color-border: rgba(17, 17, 17, 0.08);
+
+  --font-arabic: "Cairo", sans-serif;
 }
 
 * {
@@ -17,21 +22,40 @@
 
 html {
   scroll-behavior: smooth;
+  direction: rtl;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+
   background: var(--color-white);
   color: var(--color-text);
-  font-family: Arial, sans-serif;
+
+  font-family: var(--font-arabic);
+
   direction: rtl;
   text-align: right;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-arabic);
 }
 
 button,
 a {
-  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
 }
 
 a {
@@ -41,4 +65,116 @@ a {
 img {
   max-width: 100%;
   display: block;
+}
+
+::selection {
+  background: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+/* ================================
+   Scrollbar
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-burgundy);
+}
+
+/* ================================
+   Global Typography
+================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+
+  font-family: var(--font-arabic);
+  font-weight: 800;
+
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+strong {
+  font-weight: 800;
+}
+
+
+
+:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 4px;
+}
+
+
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ================================
+   Mobile Touch Feedback
+================================ */
+
+@media (max-width: 1023px) {
+
+  a,
+  button {
+    transition:
+      transform 250ms ease,
+      opacity 250ms ease,
+      background-color 250ms ease,
+      border-color 250ms ease,
+      color 250ms ease;
+  }
+
+  a:active,
+  button:active {
+    transform: scale(0.97);
+  }
+}
+
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxImage {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }

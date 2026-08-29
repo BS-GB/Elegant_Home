@@ -1,6 +1,8 @@
 import Navbar from "./components/layout/Navbar";
 import HeroSection from "./components/home/HeroSection";
 import AboutSection from "./components/home/AboutSection";
+import ServicesSection from "./components/home/ServicesSection";
+import PortfolioSection from "./components/portfolio/PortfolioSection";
 
 function App() {
   return (
@@ -12,37 +14,9 @@ function App() {
 
         <AboutSection />
 
-        <section
-          id="services"
-          className="
-            flex
-            min-h-screen
-            items-center
-            justify-center
-            bg-[#f8f6f1]
-            px-6
-          "
-        >
-          <h2 className="text-4xl font-bold text-[#111111]">
-            خدماتنا
-          </h2>
-        </section>
+        <ServicesSection />
 
-        <section
-          id="portfolio"
-          className="
-            flex
-            min-h-screen
-            items-center
-            justify-center
-            bg-white
-            px-6
-          "
-        >
-          <h2 className="text-4xl font-bold text-[#111111]">
-            أعمالنا
-          </h2>
-        </section>
+        <PortfolioSection />
 
         <section
           id="contact"

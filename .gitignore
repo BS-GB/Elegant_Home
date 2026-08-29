@@ -29,7 +29,7 @@ Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
 
-# Environment and configuration files (غير مرغوب في رفعها عادة للحفاظ على الأمان)
+
 .env
 .env.local
 .env.development.local
