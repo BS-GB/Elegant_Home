@@ -3,6 +3,7 @@ import HeroSection from "./components/home/HeroSection";
 import AboutSection from "./components/home/AboutSection";
 import ServicesSection from "./components/home/ServicesSection";
 import PortfolioSection from "./components/portfolio/PortfolioSection";
+import ContactSection from "./components/home/ContactSection";
 
 function App() {
   return (
@@ -18,22 +19,8 @@ function App() {
 
         <PortfolioSection />
 
-        <section
-          id="contact"
-          className="
-            flex
-            min-h-screen
-            items-center
-            justify-center
-            bg-[#111111]
-            px-6
-            text-white
-          "
-        >
-          <h2 className="text-4xl font-bold">
-            تواصل معنا
-          </h2>
-        </section>
+        <ContactSection />
+
       </main>
     </div>
   );
