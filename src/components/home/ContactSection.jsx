@@ -11,6 +11,7 @@ import {
     Send,
     Check,
     X,
+    ExternalLink,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -72,11 +73,13 @@ function ContactSection() {
         name: "",
         phone: "",
         message: "",
-        platform: "whatsapp", // whatsapp, instagram, facebook
+        platform: "whatsapp",
     });
 
     const [showSuccess, setShowSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [redirectUrl, setRedirectUrl] = useState("");
+    const [phoneError, setPhoneError] = useState("");
 
     // بيانات أوقات العمل بالترتيب المطلوب
     const workingHours = [
@@ -89,9 +92,27 @@ function ContactSection() {
         { day: "السبت", hours: "٩:٠٠ ص - ٦:٠٠ م" },
     ];
 
+    // دالة التحقق من رقم الهاتف اليمني
+    const validateYemeniPhone = (phone) => {
+        const cleanPhone = phone.replace(/\s/g, '').replace(/[^0-9+]/g, '');
+        const yemeniPhonePattern = /^(\+967|0|7|77|73|70|71|78)\d{7,9}$/;
+        const validPrefixes = ['+967', '0', '77', '73', '70', '71', '78', '7'];
+        const hasValidPrefix = validPrefixes.some(prefix => cleanPhone.startsWith(prefix));
+        const cleanPhoneNumber = cleanPhone.replace(/^\+967/, '').replace(/^0/, '');
+        const isValidLength = cleanPhoneNumber.length >= 8 && cleanPhoneNumber.length <= 12;
+        return yemeniPhonePattern.test(cleanPhone) && hasValidPrefix && isValidLength;
+    };
+
     const handleInputChange = (e) => {
         const { id, value } = e.target;
         setFormData((prev) => ({ ...prev, [id]: value }));
+        if (id === 'phone') {
+            if (value && !validateYemeniPhone(value)) {
+                setPhoneError('يرجى إدخال رقم هاتف يمني صحيح (مثال: 777222213 أو +967777222213)');
+            } else {
+                setPhoneError('');
+            }
+        }
     };
 
     const handlePlatformSelect = (platform) => {
@@ -100,14 +121,44 @@ function ContactSection() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (!validateYemeniPhone(formData.phone)) {
+            setPhoneError('يرجى إدخال رقم هاتف يمني صحيح (مثال: 777222213 أو +967777222213)');
+            return;
+        }
         setIsSubmitting(true);
 
-        // محاكاة إرسال البيانات
+        const messageText = `الاسم: ${formData.name}\nرقم الهاتف: ${formData.phone}\nالرسالة: ${formData.message}`;
+        const encodedMessage = encodeURIComponent(messageText);
+        let cleanPhone = formData.phone.replace(/\s/g, '').replace(/[^0-9+]/g, '');
+        if (cleanPhone.startsWith('0')) {
+            cleanPhone = '967' + cleanPhone.substring(1);
+        } else if (!cleanPhone.startsWith('+')) {
+            cleanPhone = '967' + cleanPhone;
+        }
+        const finalPhone = cleanPhone.replace('+', '');
+
+        let url = "";
+        switch (formData.platform) {
+            case "whatsapp":
+                url = `https://wa.me/${finalPhone}?text=${encodedMessage}`;
+                break;
+            case "instagram":
+                url = "https://www.instagram.com/alpet_eleng/";
+                break;
+            case "facebook":
+                url = "https://www.facebook.com/share/1DRgWDpkc3/";
+                break;
+            default:
+                url = "#";
+        }
+
+        setRedirectUrl(url);
         setTimeout(() => {
             setIsSubmitting(false);
             setShowSuccess(true);
-
-            // إعادة تعيين النموذج بعد 3 ثواني
+            if (url && url !== "#") {
+                window.open(url, "_blank");
+            }
             setTimeout(() => {
                 setShowSuccess(false);
                 setFormData({
@@ -116,26 +167,10 @@ function ContactSection() {
                     message: "",
                     platform: "whatsapp",
                 });
-            }, 3000);
+                setRedirectUrl("");
+                setPhoneError("");
+            }, 4000);
         }, 1500);
-    };
-
-    const getPlatformLink = () => {
-        const phoneNumber = "967779222213";
-        const message = encodeURIComponent(
-            `الاسم: ${formData.name}\nرقم الهاتف: ${formData.phone}\nالرسالة: ${formData.message}`
-        );
-
-        switch (formData.platform) {
-            case "whatsapp":
-                return `https://wa.me/${phoneNumber}?text=${message}`;
-            case "instagram":
-                return "https://www.instagram.com/alpet_eleng/";
-            case "facebook":
-                return "https://www.facebook.com/share/1DRgWDpkc3/";
-            default:
-                return "#";
-        }
     };
 
     const platformNames = {
@@ -163,15 +198,14 @@ function ContactSection() {
                         </div>
 
                         <h2 className="text-3xl font-extrabold leading-[1.45] tracking-tight sm:text-4xl lg:text-5xl">
-                            لنجعل فكرتك
-                            <span className="text-[#d8c85a]"> مساحة تنبض بالأناقة</span>
+                            البيت الأنيق
+                            <span className="text-[#d8c85a]"> للديكور</span>
                         </h2>
 
                         <p className="mt-6 text-base font-medium leading-[2.1] text-white/65 sm:text-lg lg:text-xl">
-                            لديك فكرة أو مشروع جديد؟
-                            يسعدنا الاستماع إليك ومساعدتك في
-                            تحويل رؤيتك إلى تصميم داخلي يعكس
-                            ذوقك ويمنح مساحتك طابعها الخاص.
+                            نحن قريبون منك
+                            <br />
+                            يسعدنا استقبال استفساراتكم ومناقشة أفكاركم ومشاريعكم في التصميم الداخلي والديكور.
                         </p>
                     </div>
                 </Reveal>
@@ -412,8 +446,17 @@ function ContactSection() {
                                         onChange={handleInputChange}
                                         placeholder="+967 779 222 213"
                                         required
-                                        className="h-14 w-full rounded-xl border border-black/10 bg-white px-4 text-base font-medium outline-none transition-all duration-300 placeholder:text-[#aaa49d] focus:border-[#7d1745] focus:ring-4 focus:ring-[#7d1745]/10 group-hover:border-black/20"
+                                        className={`h-14 w-full rounded-xl border px-4 text-base font-medium outline-none transition-all duration-300 placeholder:text-[#aaa49d] focus:ring-4 ${
+                                            phoneError
+                                                ? 'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-500/10'
+                                                : 'border-black/10 bg-white focus:border-[#7d1745] focus:ring-[#7d1745]/10 group-hover:border-black/20'
+                                        }`}
                                     />
+                                    {phoneError && (
+                                        <p className="mt-1.5 text-xs font-medium text-red-500 animate-fade-in">
+                                            {phoneError}
+                                        </p>
+                                    )}
                                 </div>
 
                                 {/* Message */}
@@ -478,25 +521,28 @@ function ContactSection() {
                                             <span>فيسبوك</span>
                                         </button>
                                     </div>
-                                    <p className="text-xs text-[#68635d]">
-                                        سيتم إرسال استفسارك عبر {platformNames[formData.platform]}
-                                    </p>
+                                    <div className="flex items-center gap-2 rounded-lg bg-[#7d1745]/5 p-2">
+                                        <ExternalLink size={14} className="text-[#7d1745]" />
+                                        <p className="text-xs text-[#68635d]">
+                                            سيتم توجيهك إلى <span className="font-bold text-[#7d1745]">{platformNames[formData.platform]}</span> لإرسال استفسارك
+                                        </p>
+                                    </div>
                                 </div>
 
                                 {/* Submit */}
                                 <button
                                     type="submit"
-                                    disabled={isSubmitting}
+                                    disabled={isSubmitting || !!phoneError}
                                     className="group relative flex min-h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-[#7d1745] px-6 text-base font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#681139] hover:shadow-[0_15px_35px_rgba(125,23,69,0.25)] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? (
                                         <>
-                                            <span className="relative z-10">جاري الإرسال...</span>
+                                            <span className="relative z-10">جاري التوجيه...</span>
                                             <span className="relative z-10 inline-block h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                                         </>
                                     ) : showSuccess ? (
                                         <>
-                                            <span className="relative z-10">تم الإرسال بنجاح!</span>
+                                            <span className="relative z-10">✓ تم التوجيه بنجاح!</span>
                                             <Check size={18} className="relative z-10" />
                                         </>
                                     ) : (
@@ -512,10 +558,10 @@ function ContactSection() {
                                 {showSuccess && (
                                     <div className="rounded-xl bg-green-50 p-4 text-center animate-fade-in">
                                         <p className="text-sm font-bold text-green-700">
-                                            ✅ تم إرسال استفسارك بنجاح عبر {platformNames[formData.platform]}
+                                            ✅ تم توجيهك إلى {platformNames[formData.platform]} بنجاح
                                         </p>
                                         <p className="mt-1 text-xs text-green-600">
-                                            سنتواصل معك قريباً
+                                            سيتم فتح {platformNames[formData.platform]} في نافذة جديدة
                                         </p>
                                     </div>
                                 )}
